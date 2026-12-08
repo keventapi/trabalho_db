@@ -41,6 +41,50 @@ FOREIGN KEY (beneficio_fk) REFERENCES beneficio(beneficio_id);
 
 /* 
 ======================================================================================================
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+tabelas treino, exercicios e treino_exercicio
 =====================================================================================================
 */
+create table if not exists treino (
+    treino_id int,
+    aluno_fk int not null
+);
+
+create table if not exists exercicios (
+    exercicio_id int,
+    nome varchar(60) not null
+);
+
+create table if not exists treino_exercicio (
+    treino_exercicio_id int,
+    treino_fk int not null,
+    exercicio_fk int not null,
+    series int not null,
+    repeticoes int not null
+);
+
+--(pk)
+alter table treino
+add constraint pk_treino primary key (treino_id);
+
+alter table exercicios
+add constraint pk_exercicios primary key (exercicio_id);
+
+alter table treino_exercicio
+add constraint pk_treino_exercicio primary key (treino_exercicio_id);
+
+-- (unique)
+alter table treino
+add constraint uk_treino_aluno unique (aluno_fk);
+
+-- (fk)
+alter table treino
+add constraint fk_treino_aluno
+foreign key (aluno_fk) references aluno (aluno_id);
+
+alter table treino_exercicio
+add constraint fk_treino_exercicio_treino
+foreign key (treino_fk) references treino (treino_id);
+
+alter table treino_exercicio
+add constraint fk_treino_exercicio_exercicio
+foreign key (exercicio_fk) references exercicios (exercicio_id);
