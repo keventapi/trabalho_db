@@ -1,52 +1,61 @@
 crie um banco de dados antes de rodar o script
 
+# Estrutura do Banco de Dados
 
-tabela > beneficio:
---beneficio_id
---caracteristica varchar(60) UNIQUE
+## Tabelas
 
-tabela intermediaria > plano_beneficio:
---beneficio_id
---plano_id 
-<unica composta>
+### `beneficio`
+- `beneficio_id` — Chave primária (PK).
+- `caracteristica` — VARCHAR(60), UNIQUE.
 
-tabela > plano:
---plano_id
---nome not null
---valor (decimal) not null
+### `plano_beneficio` (Tabela intermediária)
+- `beneficio_id` — Chave estrangeira (FK).
+- `plano_id` — Chave estrangeira (FK).
+- **Restrição:** UNIQUE composta (`beneficio_id`, `plano_id`).
 
-tabela > especialidade:
---especialidade_id
---nome not null
+### `plano`
+- `plano_id` — Chave primária (PK).
+- `nome` — NOT NULL.
+- `valor` — DECIMAL, NOT NULL.
 
-tabela > personal:
---personal_id
---cpf
---especialidade_fk FK not null
+### `especialidade`
+- `especialidade_id` — Chave primária (PK).
+- `nome` — NOT NULL.
 
-tabela > aluno:
---nome not null
---plano_fk 0:1
---personal_fk FK 0:1
+### `personal`
+- `personal_id` — Chave primária (PK).
+- `cpf`.
+- `especialidade_fk` — FK para `especialidade`, NOT NULL.
 
-tabela > exercicios:
---nome
+### `aluno`
+- `aluno_id` — Chave primária (PK).
+- `nome` — NOT NULL.
+- `plano_fk` — FK para `plano`, opcional (0:1).
+- `personal_fk` — FK para `personal`, opcional (0:1).
 
-tabela > treino_exercicio:
---treino_exercicio_id
---treino_fk 1:N obrigatorio
--- exercicio_fk 1:N obrigatorio
---series int not null
---repetições int not null
+### `exercicios`
+- `exercicio_id` — Chave primária (PK).
+- `nome`.
 
-tabela > treino:
---treino_id
---aluno_fk FK 1:1
+### `treino`
+- `treino_id` — Chave primária (PK).
+- `aluno_fk` — FK para `aluno`, relação 1:1.
 
-tabela > pagamentos:
---pagamento_id
---aluno_fk 1:N
---data_quitação (constraint unique aluno_fk por mes)
-–plano_fk 1:N obrigatorio
-–valor_pago decimal obrigatorio
+### `treino_exercicio` (Tabela intermediária)
+- `treino_exercicio_id` — Chave primária (PK).
+- `treino_fk` — FK para `treino`, obrigatório.
+- `exercicio_fk` — FK para `exercicios`, obrigatório.
+- `series` — INT, NOT NULL.
+- `repeticoes` — INT, NOT NULL.
+
+### `pagamentos`
+- `pagamento_id` — Chave primária (PK).
+- `aluno_fk` — FK para `aluno`, relação 1:N.
+- `data_quitacao` — Data de quitação.
+- `plano_fk` — FK para `plano`, obrigatório (1:N).
+- `valor_pago` — DECIMAL, NOT NULL.
+
+**Restrições de integridade:**
+- Deve existir no máximo um pagamento por aluno em cada mês, independentemente do dia da quitação.
+- A restrição deve considerar a combinação entre `aluno_fk` e o mês/ano de `data_quitacao`.
 
