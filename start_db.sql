@@ -88,3 +88,36 @@ foreign key (treino_fk) references treino (treino_id);
 alter table treino_exercicio
 add constraint fk_treino_exercicio_exercicio
 foreign key (exercicio_fk) references exercicios (exercicio_id);
+
+/* 
+======================================================================================================
+tabelas perosnal e especialidade
+=====================================================================================================
+*/
+create table if not exists especialidade(
+    especialidade_id INT,
+    nome varchar(60) NOT NULL
+);
+
+-- (pk)
+alter table especialidade
+add constraint especialidade_pk primary KEY(especialidade_id);
+
+create table if not exists personal(
+    personal_id INT,
+    cpf varchar(11) NOT NULL,
+    especialidade_fk INT NOT NULL
+);
+
+-- (pk)
+alter table personal
+add constraint personal_pk primary KEY(personal_id);
+
+-- (unique)
+alter table personal
+add constraint uk_cpf_personal unique (cpf);
+
+-- (fk)
+alter table personal
+add constraint especialidade_fk
+foreign key (especialidade_fk) references especialidade (especialidade_id);
