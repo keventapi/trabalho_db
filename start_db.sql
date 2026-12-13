@@ -118,6 +118,13 @@ alter table pagamento
 add constraint fk_pagamento_plano
 foreign key (plano_fk) references plano (plano_id);
 
+-- unique
+create unique index if not exists uk_pagamento_aluno_ano_mes
+on pagamento
+nulls not distinct (
+    aluno_fk,
+    (date_trunc('month', data_quitacao)::date)
+);
 /*
 ======================================================================================================
 tabelas treino, exercicios e treino_exercicio
